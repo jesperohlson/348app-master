@@ -1,0 +1,19 @@
+runtime: python39
+
+handlers:
+  # Serve static assets with long cache
+  - url: /_expo/static
+    static_dir: dist/_expo/static
+    secure: always
+
+  # Serve all other static files from dist/
+  - url: /(.+\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|json))$
+    static_files: dist/\1
+    upload: dist/.+\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|json)$
+    secure: always
+
+  # Serve index.html for all routes (SPA fallback)
+  - url: /.*
+    static_files: dist/index.html
+    upload: dist/index.html
+    secure: always
